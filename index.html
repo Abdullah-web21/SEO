@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auto Service Pro | Car Repair & Maintenance</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Professional car service, repair, detailing and maintenance workshop. Fast, reliable and affordable auto service.">
+  <meta name="keywords" content="car service, auto repair, car wash, mechanic, workshop">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yourdomain.com/">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER (Reusable) -->
+<header id="header"></header>
+
+<!-- HERO (LONG SECTION) -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Premium Car Service & Repair Solutions</h1>
+    <p>We provide high-quality car repair, detailing, engine diagnostics and complete maintenance services.</p>
+    <button class="btn">Book Appointment</button>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="card-grid" id="cards"></div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer"></footer>
+<script>
+// ================= HEADER (Reusable + FIXED NAV LINKS) =================
+function loadHeader() {
+  document.getElementById("header").innerHTML = `
+    <header class="header">
+      <div class="container nav">
+        <h2 class="logo">AutoService Pro</h2>
+
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+  `;
+}
+
+// ================= FOOTER =================
+function loadFooter() {
+  document.getElementById("footer").innerHTML = `
+    <footer class="footer-main">
+      <p>© 2026 AutoService Pro | All Rights Reserved</p>
+    </footer>
+  `;
+}
+
+
+// ================= CARDS DATA =================
+const data = [
+  {
+    title: "Engine Repair",
+    desc: "Complete engine diagnostics & repair service.",
+    img: "https://picsum.photos/400/300?engine"
+  },
+  {
+    title: "Car Wash",
+    desc: "Professional detailing and washing service.",
+    img: "https://picsum.photos/400/300?carwash"
+  },
+  {
+    title: "Oil Change",
+    desc: "Fast oil change with premium quality oil.",
+    img: "https://picsum.photos/400/300?oil"
+  }
+];
+
+
+// ================= LAZY LOADING =================
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      img.src = img.dataset.src;
+      obs.unobserve(img);
+    }
+  });
+}, {
+  rootMargin: "120px"
+});
+
+
+// ================= RENDER CARDS =================
+function loadCards() {
+  const container = document.getElementById("cards");
+
+  if (!container) return; // safety check
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img 
+        data-src="${item.img}" 
+        src="https://via.placeholder.com/400x300?text=Loading..."
+        alt="${item.title}"
+      >
+      <div class="card-content">
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  // observe images AFTER render
+  document.querySelectorAll("img[data-src]").forEach(img => {
+    observer.observe(img);
+  });
+}
+
+
+// ================= INIT (IMPORTANT FIX) =================
+document.addEventListener("DOMContentLoaded", () => {
+  if (document.getElementById("header")) loadHeader();
+  if (document.getElementById("footer")) loadFooter();
+  loadCards();
+});</script>
+</body>
+</html>

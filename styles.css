@@ -1,0 +1,174 @@
+/* ================= PAGE HERO ================= */
+.page-hero {
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.page-hero h1 {
+  font-size: 40px;
+}
+
+.page-hero p {
+  margin-top: 10px;
+  color: #cbd5e1;
+}
+
+/* ================= ABOUT CONTENT ================= */
+.content {
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.container-box {
+  max-width: 800px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ================= CONTACT FORM ================= */
+.contact-form {
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-box input,
+.form-box textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.form-box textarea {
+  min-height: 120px;
+  resize: none;
+}
+/* ================= PAGE HERO ================= */
+.page-hero {
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.page-hero h1 {
+  font-size: 40px;
+}
+
+.page-hero p {
+  margin-top: 10px;
+  color: #cbd5e1;
+}
+
+/* ================= ABOUT CONTENT ================= */
+.content {
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.container-box {
+  max-width: 800px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ================= CONTACT FORM ================= */
+.contact-form {
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-box input,
+.form-box textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+}
+
+/* ================= BUTTON (if you have submit button) ================= */
+.form-box button {
+  padding: 12px;
+  background: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-box button:hover {
+  background: #1e293b;
+}
+
+/* ================= LINKS (a tags fix) ================= */
+a {
+  text-decoration: none;
+  color: #0f172a;
+  transition: 0.3s;
+}
+
+/* Navbar / menu links */
+nav a {
+  color: white;
+  margin: 0 10px;
+  font-weight: 500;
+}
+
+/* Hover effect */
+a:hover {
+  color: #38bdf8;
+}
+
+/* Active / focus look (optional) */
+a:active {
+  opacity: 0.7;
+}
+body{
+    background-color: #2d394e;
+}
+section#cards {
+    display: flex;
+    gap: 20px;
+}
+footer {
+    text-align: center;
+    margin-top: 46px;
+}nav {
+    text-align: center;
+    font-size: 20px;
+}
+h2 {
+    font-size: 33px;
+}
+h3 {
+    color: white;
+}
+p {
+    color: deepskyblue;
+}

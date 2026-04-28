@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | AutoService Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<section class="page-hero">
+  <h1>About Us</h1>
+  <p>We are a trusted automotive service workshop</p>
+</section>
+
+<section class="content">
+  <div class="container-box">
+    <p>
+      AutoService Pro is a modern workshop providing engine repair,
+      diagnostics, car wash, and complete vehicle maintenance.
+      We focus on quality, trust, and customer satisfaction.
+    </p>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script> // ================= HEADER =================
+document.getElementById("header").innerHTML = `
+<header>
+  <h2>AUTO SERVICE</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+`;
+
+
+// ================= FOOTER =================
+document.getElementById("footer").innerHTML = `
+<footer>
+  <p>© 2026 Auto Service | All Rights Reserved</p>
+</footer>
+`;
+
+
+// ================= CARDS DATA =================
+const data = [
+  {
+    title: "Engine Repair",
+    desc: "Complete engine diagnostics & repair service.",
+    img: "https://picsum.photos/400/300?1"
+  },
+  {
+    title: "Car Wash",
+    desc: "Professional detailing service.",
+    img: "https://picsum.photos/400/300?2"
+  },
+  {
+    title: "Oil Change",
+    desc: "Fast oil change service.",
+    img: "https://picsum.photos/400/300?3"
+  }
+];
+
+
+// ================= RENDER CARDS =================
+const container = document.getElementById("cards");
+
+if (container) {
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img data-src="${item.img}" src="https://via.placeholder.com/400x300">
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+
+// ================= LAZY LOADING =================
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      img.src = img.dataset.src;
+      obs.unobserve(img);
+    }
+  });
+});
+
+document.querySelectorAll("img[data-src]").forEach(img => {
+  observer.observe(img);
+});</script>
+</body>
+</html>

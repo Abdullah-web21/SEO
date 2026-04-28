@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ModularWeb | Reusable Components & Performance</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Modern demo showcasing reusable components (header, footer, cards), mobile-first responsiveness, lazy loading, minified assets, and core SEO essentials.">
+  <meta name="keywords" content="reusable components, responsive design, lazy loading, seo, static site, modern web">
+  <meta name="author" content="ModularWeb">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.modularwebdemo.com/">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="ModularWeb - Reusable & Responsive Components">
+  <meta property="og:description" content="High-performance static site with reusable header, footer, cards, lazy images, and SEO best practices.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.modularwebdemo.com/">
+  <meta property="og:image" content="https://via.placeholder.com/1200x630?text=ModularWeb+SEO">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ModularWeb - Reusable Components">
+  <meta name="twitter:description" content="Performance-first, responsive design with lazy loading and modular JS components.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233b82f6'/%3E%3Ctext x='50' y='67' font-size='50' text-anchor='middle' fill='white' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Minified CSS (inline for speed) -->
+  <style>
+    /* RESET + BASE - mobile-first */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.5;background:#f9fafc;color:#1e293b;display:flex;flex-direction:column;min-height:100vh}
+    main{flex:1;max-width:1280px;margin:0 auto;padding:1.5rem;width:100%}
+    img{max-width:100%;height:auto;display:block}
+    .container{width:100%;margin-left:auto;margin-right:auto}
+    
+    /* Button styles */
+    .btn{padding:0.6rem 1.2rem;border-radius:2rem;border:none;font-weight:600;cursor:pointer;transition:all 0.2s ease;background:#3b82f6;color:white}
+    .btn:hover{background:#2563eb;transform:translateY(-2px)}
+    
+    /* Card grid */
+    .cards-grid{display:flex;flex-wrap:wrap;gap:1.8rem;margin:2rem 0;justify-content:center}
+    
+    /* Card styles */
+    .card{background:white;border-radius:1.5rem;box-shadow:0 10px 25px-5px rgba(0,0,0,0.05),0 8px 10px-6px rgba(0,0,0,0.02);overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;width:100%;max-width:320px}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 30px-12px rgba(0,0,0,0.15)}
+    .card-img{width:100%;object-fit:cover;aspect-ratio:16/9;background:#eef2ff}
+    .card-content{padding:1.5rem}
+    .card-title{font-size:1.35rem;font-weight:700;margin-bottom:0.5rem}
+    .card-desc{color:#475569;margin-bottom:1.25rem;font-size:0.95rem}
+    
+    /* Footer */
+    .footer{background:#1e293b;color:#94a3b8;text-align:center;padding:2rem 1rem;margin-top:2rem}
+    
+    /* Header */
+    .header{background:white;box-shadow:0 1px 3px rgba(0,0,0,0.05);position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);background:rgba(255,255,255,0.95)}
+    .navbar{display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto;padding:1rem 1.5rem}
+    .logo{font-weight:800;font-size:1.5rem;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .nav-links{display:flex;gap:1.5rem;list-style:none}
+    .nav-links a{text-decoration:none;color:#334;font-weight:500}
+    
+    /* Responsive */
+    @media (max-width:640px){.nav-links{gap:1rem}.logo{font-size:1.25rem}}
+    @media (min-width:768px){main{padding:2rem}.cards-grid{gap:2rem}}
+    @media (min-width:1024px){.cards-grid{gap:2.5rem}}
+  </style>
+</head>
+<body>
+  <!-- HEADER COMPONENT -->
+  <header class="header" id="main-header">
+    <div class="navbar">
+      <div class="logo">✨ ModularWeb</div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#cards">Components</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero section -->
+    <section id="home" style="text-align:center; margin-bottom:2rem;">
+      <h1 style="font-size: clamp(2rem, 6vw, 3rem); font-weight:800; background: linear-gradient(135deg,#1e293b,#3b82f6); -webkit-background-clip:text; background-clip:text; color:transparent;">Reusable Components.<br>Blazing Performance.</h1>
+      <p style="max-width:640px; margin:1rem auto; color:#475569;">Mobile-first design · Lazy loaded images · SEO optimized · Minified assets</p>
+      <button class="btn" aria-label="Explore components" onclick="document.getElementById('cards').scrollIntoView({behavior:'smooth'})">Explore Cards →</button>
+    </section>
+
+    <!-- CARDS COMPONENT with WORKING lazy loading -->
+    <section id="cards">
+      <h2 style="font-size:1.8rem; margin: 2rem 0 0rem; text-align:center;">Reusable Card Components</h2>
+      <div class="cards-grid" id="dynamic-card-grid"></div>
+    </section>
+
+    <!-- Features section -->
+    <section id="features" style="background:#eef2ff; border-radius:2rem; padding:2rem; margin:2rem 0;">
+      <h3 style="font-size:1.5rem;">⚡ Optimized for Core Web Vitals</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem; margin-top:1.2rem;">
+        <div style="flex:1; min-width:180px;"><strong>📱 Mobile-first</strong><br>Fluid grids, touch-friendly</div>
+        <div style="flex:1; min-width:180px;"><strong>🖼️ Lazy Loading</strong><br>Images load on viewport enter</div>
+        <div style="flex:1; min-width:180px;"><strong>🧩 Reusable JS</strong><br>Header, Footer, Cards any page</div>
+        <div style="flex:1; min-width:180px;"><strong>🔍 SEO Ready</strong><br>Meta tags, sitemap, robots.txt</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER COMPONENT -->
+  <footer class="footer" id="main-footer">
+    <div class="container" style="max-width:1280px; margin:0 auto;">
+      <p>© 2025 ModularWeb — Reusable component demo | Built with ♥ for performance & accessibility</p>
+      <p style="margin-top:0.8rem; font-size:0.85rem;">
+        <a href="/sitemap.xml" style="color:#94a3b8; text-decoration:underline;">Sitemap</a> | 
+        <a href="/robots.txt" style="color:#94a3b8; text-decoration:underline;">robots.txt</a> | 
+        <a href="#" style="color:#94a3b8;">Privacy</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript with FIXED lazy loading -->
+  <script>
+    (function() {
+      // ========== LAZY LOADING OBSERVER (Fixed & Working) ==========
+      let lazyObserver = null;
+      
+      function initLazyObserver() {
+        if ('IntersectionObserver' in window) {
+          lazyObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const img = entry.target;
+                const dataSrc = img.getAttribute('data-src');
+                if (dataSrc) {
+                  img.src = dataSrc;
+                  img.removeAttribute('data-src');
+                  img.classList.add('loaded');
+                  console.log('✅ Lazy loaded:', dataSrc);
+                }
+                lazyObserver.unobserve(img);
+              }
+            });
+          }, {
+            rootMargin: '100px 0px 100px 0px', // Load 100px before entering viewport
+            threshold: 0.01
+          });
+        }
+        return lazyObserver;
+      }
+      
+      function observeLazyImages() {
+        const lazyImages = document.querySelectorAll('img[data-src]');
+        console.log(`🔍 Found ${lazyImages.length} images to lazy load`);
+        
+        if (lazyObserver === null) {
+          initLazyObserver();
+        }
+        
+        lazyImages.forEach(img => {
+          lazyObserver.observe(img);
+        });
+      }
+      
+      // ========== REUSABLE CARD COMPONENT ==========
+      function createCard({ title, description, imgSrc, imgAlt }) {
+        const card = document.createElement('article');
+        card.className = 'card';
+        
+        // Image container with proper lazy loading
+        const pictureDiv = document.createElement('div');
+        const img = document.createElement('img');
+        img.className = 'card-img';
+        img.alt = imgAlt || title;
+        img.width = 320;
+        img.height = 180;
+        
+        // CRITICAL: Use data-src for lazy loading, placeholder as base64 inline
+        img.setAttribute('data-src', imgSrc);
+        img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"%3E%3Crect width="320" height="180" fill="%23f0f0f0"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23999" font-size="14"%3E📷 Loading...%3C/text%3E%3C/svg%3E';
+        img.style.background = '#f0f0f0';
+        
+        pictureDiv.appendChild(img);
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'card-content';
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'card-title';
+        titleEl.textContent = title;
+        const descEl = document.createElement('p');
+        descEl.className = 'card-desc';
+        descEl.textContent = description;
+        const btnSmall = document.createElement('button');
+        btnSmall.textContent = 'Learn more →';
+        btnSmall.className = 'btn';
+        btnSmall.style.padding = '0.4rem 1rem';
+        btnSmall.style.fontSize = '0.85rem';
+        btnSmall.onclick = () => alert(`✨ You clicked "${title}" card!`);
+        
+        contentDiv.appendChild(titleEl);
+        contentDiv.appendChild(descEl);
+        contentDiv.appendChild(btnSmall);
+        card.appendChild(pictureDiv);
+        card.appendChild(contentDiv);
+        
+        return card;
+      }
+      
+      // ========== CARD DATA ==========
+      const cardsData = [
+        {
+          title: "🌿 Lazy Loading Component",
+          description: "Images load only when they enter viewport, boosting page speed. Perfect for image galleries.",
+          imgSrc: "https://picsum.photos/id/104/320/180?grayscale",
+          imgAlt: "Lazy loaded landscape nature"
+        },
+        {
+          title: "📱 Mobile-First Grid",
+          description: "Responsive cards adapt from single column to multi-column on tablets and desktops.",
+          imgSrc: "https://picsum.photos/id/20/320/180",
+          imgAlt: "Mobile responsive design"
+        },
+        {
+          title: "⚡ Optimized Assets",
+          description: "Minified CSS & JS, preconnects, and efficient critical rendering path.",
+          imgSrc: "https://picsum.photos/id/26/320/180",
+          imgAlt: "Performance optimization"
+        },
+        {
+          title: "🔍 SEO Essentials",
+          description: "Meta tags, sitemap.xml, robots.txt and semantic HTML for better indexing.",
+          imgSrc: "https://picsum.photos/id/0/320/180",
+          imgAlt: "SEO and robots"
+        }
+      ];
+      
+      // ========== POPULATE CARDS ==========
+      const cardGrid = document.getElementById('dynamic-card-grid');
+      if (cardGrid) {
+        cardGrid.innerHTML = '';
+        cardsData.forEach(data => {
+          const cardElement = createCard({
+            title: data.title,
+            description: data.description,
+            imgSrc: data.imgSrc,
+            imgAlt: data.imgAlt
+          });
+          cardGrid.appendChild(cardElement);
+        });
+        console.log('🎴 Cards rendered, initializing lazy loading...');
+        
+        // Initialize lazy observer AFTER cards are added to DOM
+        initLazyObserver();
+        observeLazyImages();
+      }
+      
+      // ========== MUTATION OBSERVER FOR DYNAMICALLY ADDED IMAGES ==========
+      // This ensures any images added later (like in real app) also get lazy loaded
+      const mutationObserver = new MutationObserver((mutations) => {
+        let shouldReObserve = false;
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'childList') {
+            mutation.addedNodes.forEach((node) => {
+              if (node.nodeType === 1) { // Element node
+                if (node.querySelectorAll && node.querySelectorAll('img[data-src]').length > 0) {
+                  shouldReObserve = true;
+                }
+                if (node.tagName === 'IMG' && node.hasAttribute('data-src')) {
+                  shouldReObserve = true;
+                }
+              }
+            });
+          }
+        });
+        if (shouldReObserve) {
+          console.log('🔄 New images detected, re-initializing lazy loading...');
+          if (lazyObserver === null) initLazyObserver();
+          observeLazyImages();
+        }
+      });
+      
+      mutationObserver.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+      
+      // ========== DEMO: Test lazy loading with a "Load More" button ==========
+      // This demonstrates that lazy loading works even for dynamically added content
+      const loadMoreBtn = document.createElement('button');
+      loadMoreBtn.textContent = '+ Load More Cards (Test Lazy Loading)';
+      loadMoreBtn.className = 'btn';
+      loadMoreBtn.style.margin = '2rem auto';
+      loadMoreBtn.style.display = 'block';
+      loadMoreBtn.style.width = 'fit-content';
+      
+      loadMoreBtn.onclick = () => {
+        const newCards = [
+          {
+            title: "🚀 Dynamically Added",
+            description: "This card was added after page load - but lazy loading still works!",
+            imgSrc: "https://picsum.photos/id/91/320/180",
+            imgAlt: "Dynamic content test"
+          },
+          {
+            title: "🎯 Perfect Lazy Load",
+            description: "Scroll to see this image load only when it comes into view.",
+            imgSrc: "https://picsum.photos/id/15/320/180",
+            imgAlt: "Lazy load demonstration"
+          }
+        ];
+        
+        newCards.forEach(data => {
+          const card = createCard({
+            title: data.title,
+            description: data.description,
+            imgSrc: data.imgSrc,
+            imgAlt: data.imgAlt
+          });
+          cardGrid.appendChild(card);
+        });
+        
+        // Re-observe new images (auto-handled by mutation observer, but explicit call for safety)
+        setTimeout(() => {
+          observeLazyImages();
+          console.log('✨ New cards added with working lazy loading!');
+        }, 100);
+        
+        loadMoreBtn.disabled = true;
+        loadMoreBtn.textContent = '✓ Cards Added - Scroll to see lazy loading!';
+        loadMoreBtn.style.opacity = '0.6';
+      };
+      
+      // Insert load more button after card grid
+      if (cardGrid && cardGrid.parentNode) {
+        cardGrid.insertAdjacentElement('afterend', loadMoreBtn);
+      }
+      
+      // ========== SITEMAP & ROBOTS.TXT DEMO HANDLERS ==========
+      const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.modularwebdemo.com/</loc><lastmod>2026-04-28</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.modularwebdemo.com/#features</loc><priority>0.8</priority></url>
+</urlset>`;
+      
+      const robotsContent = `User-agent: *
+Allow: /
+Sitemap: https://www.modularwebdemo.com/sitemap.xml
+`;
+      
+      const footerLinks = document.querySelectorAll('footer a[href="/sitemap.xml"], footer a[href="/robots.txt"]');
+      footerLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const isSitemap = link.getAttribute('href') === '/sitemap.xml';
+          const content = isSitemap ? sitemapContent : robotsContent;
+          const blob = new Blob([content], { type: 'application/xml' });
+          const url = URL.createObjectURL(blob);
+          window.open(url, '_blank');
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      });
+      
+      // ========== SCHEMA.ORG FOR SEO ==========
+      const scriptSchema = document.createElement('script');
+      scriptSchema.type = 'application/ld+json';
+      scriptSchema.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "ModularWeb Demo",
+        "url": "https://www.modularwebdemo.com/",
+        "description": "Reusable components, responsive design, and performance optimization with working lazy loading.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.modularwebdemo.com/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      });
+      document.head.appendChild(scriptSchema);
+      
+      console.log('✅ Everything loaded | Lazy loading is FULLY ACTIVE | Scroll down to see images load on demand');
+    })();
+  </script>
+  
+  <!-- Add a visible indicator that lazy loading is working -->
+  <div style="position: fixed; bottom: 20px; right: 20px; background: #10b981; color: white; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    🚀 Lazy Loading ACTIVE
+  </div>
+</body>
+</html>
